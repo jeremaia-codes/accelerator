@@ -30,7 +30,7 @@
     <div data-controller="sidenav" data-action="keydown.esc@window->sidenav#close" class="flex min-h-screen flex-col md:flex-row">
       <%= render "layouts/sidenav" %>
 
-      <div class="flex flex-1 flex-col">
+      <div class="flex min-w-0 flex-1 flex-col">
         <%# Top bar with the menu button (mobile only) and the dark mode button; made inert while the sidenav is open %>
         <div data-sidenav-target="background" class="flex h-header items-center justify-between px-5 md:justify-end md:px-10">
           <button type="button" data-sidenav-target="toggle" data-action="sidenav#open" aria-label="Open menu" aria-controls="sidenav" aria-expanded="false" class="-ml-3 flex h-10 w-10 items-center justify-center rounded-md text-ink hover:bg-hover md:hidden">

@@ -15,9 +15,9 @@ RSpec.describe "Account settings", type: :system do
     visit_account_settings
 
     {
-      "Email" => [ edit_identity_email_path, "Change your email" ],
-      "Password" => [ edit_password_path, "Change your password" ],
-      "Devices & sessions" => [ sessions_path, "Devices & Sessions" ],
+      "Email" => [ edit_identity_email_path, "Email" ],
+      "Password" => [ edit_password_path, "Password" ],
+      "Devices & sessions" => [ sessions_path, "Devices & sessions" ],
       "Account settings" => [ account_settings_path, "Account settings" ]
     }.each do |link, (path, heading)|
       within("aside nav") { click_on link }
@@ -44,7 +44,14 @@ RSpec.describe "Account settings", type: :system do
     fill_in "Confirm new password", with: "Secret6*4*2*"
     click_on "Save changes"
 
-    expect(page).to have_text("Password challenge is invalid")
+    expect(page).to have_css("[role=alert]", text: "Password challenge is invalid")
     expect(page).to have_css("aside nav a[aria-current='page']", text: "Password")
+  end
+
+  it "marks this device in the sessions list" do
+    visit_account_settings
+    within("aside nav") { click_on "Devices & sessions" }
+
+    expect(page).to have_css("#sessions li", text: "This device", count: 1)
   end
 end
