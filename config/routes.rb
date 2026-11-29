@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   get "smoke" => "smoke#show", as: :smoke
 
   resource :account, only: :show
+  resource :account_settings, only: :show
 
   get  "sign_in", to: "sessions#new"
   post "sign_in", to: "sessions#create"

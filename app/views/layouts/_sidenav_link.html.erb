@@ -1,0 +1,4 @@
+<%= link_to path, aria: { current: (current_page?(path) ? "page" : nil) }, class: "flex items-center gap-3 rounded-md px-3 py-2 text-ink hover:bg-hover aria-[current=page]:bg-active" do %>
+  <%= render icon %>
+  <%= label %>
+<% end %>

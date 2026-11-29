@@ -8,14 +8,6 @@ RSpec.describe "Sidenav", type: :system do
   let(:logo_link) { "aside a:has(img[alt='Accelerator'])" }
   let(:account_link) { "aside nav a" }
 
-  # Capybara reuses one browser window for every example, so put its size back.
-  after { page.current_window.resize_to(*@original_size) if @original_size }
-
-  def resize_window(width, height)
-    @original_size ||= page.current_window.size
-    page.current_window.resize_to(width, height)
-  end
-
   context "below the md breakpoint" do
     before do
       sign_in_as create(:user)

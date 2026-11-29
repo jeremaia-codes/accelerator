@@ -12,10 +12,12 @@
     </button>
   </div>
 
+  <%# Layouts can swap in their own links with content_for :sidenav_links %>
   <nav aria-label="Main" class="text-sm">
-    <%= link_to account_path, aria: { current: (current_page?(account_path) ? "page" : nil) }, class: "flex items-center gap-3 rounded-md px-3 py-2 text-ink hover:bg-hover aria-[current=page]:bg-active" do %>
-      <%= render "icons/user" %>
-      Account
+    <% if content_for?(:sidenav_links) %>
+      <%= yield :sidenav_links %>
+    <% else %>
+      <%= render "layouts/sidenav_link", label: "Account", path: account_path, icon: "icons/user" %>
     <% end %>
   </nav>
 </aside>
