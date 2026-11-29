@@ -27,6 +27,13 @@ class SessionsController < ApplicationController
     @session.destroy; redirect_to(sessions_path, notice: "That session has been logged out")
   end
 
+  def sign_out
+    Current.session.destroy
+    cookies.delete(:session_token)
+
+    redirect_to sign_in_path, notice: "You have signed out", status: :see_other
+  end
+
   private
     def set_session
       @session = Current.user.sessions.find(params[:id])

@@ -36,13 +36,23 @@ RSpec.describe "Sessions", type: :request do
     expect(response).to redirect_to(sign_in_path)
   end
 
-  it "signs out" do
+  it "logs out a session" do
     sign_in_as user
 
     delete session_path(user.sessions.last)
     expect(response).to redirect_to(sessions_path)
 
     follow_redirect!
+    expect(response).to redirect_to(sign_in_path)
+  end
+
+  it "signs out" do
+    sign_in_as user
+
+    expect { delete sign_out_path }.to change(user.sessions, :count).by(-1)
+    expect(response).to redirect_to(sign_in_path)
+
+    get account_path
     expect(response).to redirect_to(sign_in_path)
   end
 end
