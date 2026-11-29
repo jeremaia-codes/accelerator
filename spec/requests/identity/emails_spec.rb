@@ -14,7 +14,7 @@ RSpec.describe "Identity::Emails", type: :request do
   it "updates the email" do
     patch identity_email_path, params: { email: "new_email@example.com", password_challenge: "Secret1*3*5*" }
 
-    expect(response).to redirect_to(root_path)
+    expect(response).to redirect_to(edit_identity_email_path)
   end
 
   it "rejects a wrong password challenge" do

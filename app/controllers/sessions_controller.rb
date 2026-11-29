@@ -3,6 +3,8 @@
 class SessionsController < ApplicationController
   skip_before_action :authenticate, only: %i[ new create ]
 
+  layout -> { action_name == "new" ? "application" : "account_settings" }
+
   before_action :set_session, only: :destroy
 
   def index
