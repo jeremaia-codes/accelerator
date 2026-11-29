@@ -23,6 +23,7 @@ RSpec.describe "Authentication", type: :system do
     click_on "Sign in"
 
     expect(page).to have_text("Signed in successfully")
+    expect(page).to have_current_path(account_path)
   end
 
   it "shows an alert for wrong credentials" do

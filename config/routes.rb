@@ -30,5 +30,5 @@ Rails.application.routes.draw do
   mount Lookbook::Engine, at: "/lookbook" if Rails.env.development?
 
   # Defines the root path route ("/")
-  root "home#index"
+  root to: redirect("/account")
 end
