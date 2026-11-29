@@ -32,7 +32,7 @@ RSpec.describe "Authentication", type: :system do
     fill_in "Password", with: "wrong-password"
     click_on "Sign in"
 
-    expect(page).to have_text("That email or password is incorrect")
+    expect(page).to have_css("[role=alert]", text: "That email or password is incorrect")
     expect(page).to have_field("Email", with: "nobody@example.com")
   end
 
