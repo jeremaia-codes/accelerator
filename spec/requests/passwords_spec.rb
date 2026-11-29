@@ -21,6 +21,6 @@ RSpec.describe "Passwords", type: :request do
     patch password_path, params: { password_challenge: "SecretWrong1*3", password: "Secret6*4*2*", password_confirmation: "Secret6*4*2*" }
 
     expect(response).to have_http_status(:unprocessable_content)
-    expect(response.body).to match(/Password challenge is invalid/)
+    expect(response.body).to match(/Current password is invalid/)
   end
 end

@@ -21,6 +21,6 @@ RSpec.describe "Identity::Emails", type: :request do
     patch identity_email_path, params: { email: "new_email@example.com", password_challenge: "SecretWrong1*3" }
 
     expect(response).to have_http_status(:unprocessable_content)
-    expect(response.body).to match(/Password challenge is invalid/)
+    expect(response.body).to match(/Current password is invalid/)
   end
 end

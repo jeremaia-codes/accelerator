@@ -7,22 +7,22 @@
   description: "You'll stay signed in here. Your other devices will be signed out."
 } do %>
   <%= form_with(url: password_path, method: :patch, class: "max-w-sm space-y-5") do |form| %>
-    <%= render "shared/form_errors", record: @user %>
-
     <div>
-      <%= form.label :password_challenge, class: "form-label" %>
-      <%= form.password_field :password_challenge, required: true, autocomplete: "current-password", class: "form-input" %>
+      <%= form.label :password_challenge, "Current password", class: "form-label" %>
+      <%= form.password_field :password_challenge, required: true, autocomplete: "current-password", aria: field_error_aria(@user, :password_challenge), class: "form-input" %>
+      <%= field_error @user, :password_challenge %>
     </div>
 
     <div>
       <%= form.label :password, "New password", class: "form-label" %>
-      <%= form.password_field :password, required: true, autocomplete: "new-password", class: "form-input" %>
-      <p class="form-hint">12 characters minimum.</p>
+      <%= form.password_field :password, required: true, autocomplete: "new-password", aria: field_error_aria(@user, :password), class: "form-input" %>
+      <%= field_error(@user, :password) || tag.p("12 characters minimum.", class: "form-hint") %>
     </div>
 
     <div>
       <%= form.label :password_confirmation, "Confirm new password", class: "form-label" %>
-      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "form-input" %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", aria: field_error_aria(@user, :password_confirmation), class: "form-input" %>
+      <%= field_error @user, :password_confirmation %>
     </div>
 
     <%= form.submit "Save changes", class: "btn-primary w-auto" %>

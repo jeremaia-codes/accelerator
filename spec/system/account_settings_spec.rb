@@ -39,12 +39,12 @@ RSpec.describe "Account settings", type: :system do
     visit_account_settings
     within("aside nav") { click_on "Password" }
 
-    fill_in "Password challenge", with: "wrong-password"
+    fill_in "Current password", with: "wrong-password"
     fill_in "New password", with: "Secret6*4*2*"
     fill_in "Confirm new password", with: "Secret6*4*2*"
     click_on "Save changes"
 
-    expect(page).to have_css("[role=alert]", text: "Password challenge is invalid")
+    expect(page).to have_css("#password_challenge_error", text: "Current password is invalid")
     expect(page).to have_css("aside nav a[aria-current='page']", text: "Password")
   end
 
